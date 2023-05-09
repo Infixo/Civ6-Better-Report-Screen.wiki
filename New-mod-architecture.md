@@ -26,3 +26,30 @@ GetData - biggest, most complex function to read all data, inc. AppendXP2CityDat
 * Data dirty flag - set to true when closing the window, then when showing the data used to determine if Update is needed
 
 * Cut into pieces GetData function, also don't use "CitySupport" include
+
+### Usage examples by Firaxis
+
+**CivicsChooser**
+
+```
+-- MAIN FILE
+-- Include self contained additional tabs
+g_ExtraIconData = {};
+include("CivicsTreeIconLoader_", true);
+
+-- EACH INCLUDE
+g_ExtraIconData["MODIFIER_PLAYER_GRANT_INFLUENCE_TOKEN"] = {
+  IM = InstanceManager:new( "CivicUnlockNumberedInstance", "Top"),
+  Initialize = function(self:table, rootControl:table, itemData:table)
+    -- code
+  end,
+  Reset = function(self) self.IM:ResetInstances(); end,
+  Destroy = function(self) self.IM:DestroyInstances(); end
+};
+
+-- USAGE IN THE MAIN FILE
+for _,iconData in pairs(g_ExtraIconData) do
+  iconData:Reset();
+end
+
+```
