@@ -53,3 +53,14 @@ for _,iconData in pairs(g_ExtraIconData) do
 end
 
 ```
+
+**DiplomacyDealView**
+
+
+```
+-- This wildcard include will include all loaded files beginning with "DiplomacyDealView_"
+-- This method replaces the uses of include("DiplomacyDealView") in files that want to override
+-- functions from this file. If you're implementing a new "DiplomacyDealView_" file DO NOT include this file.
+include("DiplomacyDealView_", true);
+Initialize();
+```
